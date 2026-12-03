@@ -36,8 +36,9 @@ class AmbientService : LifecycleService() {
                     restartCamera()
                 }
                 UsbManager.ACTION_USB_DEVICE_DETACHED -> {
-                    Log.d(TAG, "usb detached - restarting camera")
-                    restartCamera()
+                    // Отключение обрабатывает сам UvcCameraSource через USBMonitor;
+                    // здесь перезапуск не нужен, иначе плодятся запросы доступа.
+                    Log.d(TAG, "usb detached - wait for attach")
                 }
             }
         }

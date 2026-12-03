@@ -45,6 +45,7 @@
     <string name="interval_min">%d мин</string>
     <string name="interval_min_sec">%1$d мин %2$d с</string>
 
+    <string name="btn_usb_permission">Запросить доступ к камере</string>
     <string name="notif_title">Авто-яркость активна</string>
     <string name="notif_channel">Авто-яркость</string>
 </resources>

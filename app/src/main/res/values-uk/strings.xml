@@ -40,6 +40,7 @@
     <string name="interval_min">%d хв</string>
     <string name="interval_min_sec">%1$d хв %2$d с</string>
 
+    <string name="btn_usb_permission">Запросити доступ до камери</string>
     <string name="notif_title">Авто-яскравість активна</string>
     <string name="notif_channel">Авто-яскравість</string>
 </resources>

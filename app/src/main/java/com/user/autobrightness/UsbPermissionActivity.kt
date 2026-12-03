@@ -20,7 +20,9 @@ class UsbPermissionActivity : Activity() {
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == ACTION_USB_PERMISSION) {
-                Log.i(TAG, "permission result: granted=${intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)}")
+                val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
+                Log.i(TAG, "permission result: granted=$granted")
+                UsbPermissionState.onResult(granted)
                 finish()
             }
         }
@@ -38,6 +40,13 @@ class UsbPermissionActivity : Activity() {
         }
         if (device == null) {
             Log.w(TAG, "no uvc device to request permission for")
+            UsbPermissionState.onResult(false)
+            finish()
+            return
+        }
+        if (manager.hasPermission(device)) {
+            Log.i(TAG, "permission already granted")
+            UsbPermissionState.onResult(true)
             finish()
             return
         }

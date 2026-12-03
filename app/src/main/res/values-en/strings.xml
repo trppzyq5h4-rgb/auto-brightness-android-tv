@@ -40,6 +40,7 @@
     <string name="interval_min">%d min</string>
     <string name="interval_min_sec">%1$d min %2$d s</string>
 
+    <string name="btn_usb_permission">Grant camera access</string>
     <string name="notif_title">Auto brightness is active</string>
     <string name="notif_channel">Auto brightness</string>
 </resources>

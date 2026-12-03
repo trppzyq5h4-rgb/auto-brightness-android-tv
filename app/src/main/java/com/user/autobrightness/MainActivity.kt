@@ -190,6 +190,17 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(languageButton)
 
+        // Ручной вызов системного окна доступа к камере: если случайно нажали «нет»,
+        // или система забыла разрешение после включения телевизора.
+        val usbPermissionButton = Button(this).apply {
+            text = getString(R.string.btn_usb_permission)
+            setOnClickListener {
+                UsbPermissionState.allowManualRetry()
+                startActivity(Intent(this@MainActivity, UsbPermissionActivity::class.java))
+            }
+        }
+        root.addView(usbPermissionButton)
+
         return ScrollView(this).apply { addView(root) }
     }
 

@@ -9,6 +9,7 @@ import android.util.Log
 import com.jiangdg.usb.USBMonitor
 import com.jiangdg.uvc.IFrameCallback
 import com.jiangdg.uvc.UVCCamera
+import com.user.autobrightness.UsbPermissionState
 import com.user.autobrightness.settings.SettingsRepository
 import java.nio.ByteBuffer
 
@@ -80,12 +81,21 @@ class UvcCameraSource(
         val hasPermission = runCatching { m.hasPermission(video) }.getOrDefault(false)
         if (!hasPermission) {
             val now = System.currentTimeMillis()
-            if (now - lastPermissionRequestAt > PERMISSION_REQUEST_INTERVAL_MS) {
-                lastPermissionRequestAt = now
-                Log.i(TAG, "requesting usb permission")
-                onPermissionNeeded()
+            // После отказа не спрашиваем до следующего подключения (или паузы).
+            if (UsbPermissionState.isBackingOff(now, PERMISSION_BACKOFF_MS)) {
+                handler.postDelayed({ openFirstDevice() }, PERMISSION_BACKOFF_MS)
+                return
             }
-            runCatching { m.requestPermission(video) }
+            // Запрос уже висит на экране — второй не отправляем.
+            if (UsbPermissionState.inFlight) {
+                handler.postDelayed({ openFirstDevice() }, PERMISSION_RETRY_DELAY_MS)
+                return
+            }
+            // Единственный путь запроса: прозрачное окно, оно и вызывает requestPermission.
+            UsbPermissionState.onRequestSent()
+            lastPermissionRequestAt = now
+            Log.i(TAG, "requesting usb permission (single request)")
+            onPermissionNeeded()
             handler.postDelayed({ openFirstDevice() }, PERMISSION_RETRY_DELAY_MS)
             return
         }
@@ -103,6 +113,7 @@ class UvcCameraSource(
     private val listener = object : USBMonitor.OnDeviceConnectListener {
         override fun onAttach(device: UsbDevice?) {
             Log.i(TAG, "usb attach: ${device?.deviceName}")
+            UsbPermissionState.onAttached()
             handler.post { openFirstDevice() }
         }
 
@@ -113,6 +124,7 @@ class UvcCameraSource(
 
         override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
             if (device == null || ctrlBlock == null) return
+            UsbPermissionState.onResult(true)
             Log.i(TAG, "usb connect: ${device.deviceName}")
             handler.post { openCamera(ctrlBlock) }
         }
@@ -124,6 +136,7 @@ class UvcCameraSource(
 
         override fun onCancel(device: UsbDevice?) {
             Log.w(TAG, "usb permission cancelled")
+            UsbPermissionState.onResult(false)
         }
     }
 
@@ -377,7 +390,8 @@ class UvcCameraSource(
         /** В непрерывном режиме яркость считаем не чаще раза в секунду. */
         private const val CONTINUOUS_GATE_MS = 1000L
         private const val RETRY_DELAY_MS = 3000L
-        private const val PERMISSION_REQUEST_INTERVAL_MS = 30_000L
+        /** Пауза после отказа: не спрашиваем снова 60 секунд. */
+        private const val PERMISSION_BACKOFF_MS = 60_000L
         private const val PERMISSION_RETRY_DELAY_MS = 5_000L
         private const val WATCHDOG_INTERVAL_MS = 5000L
         private const val STALL_TIMEOUT_MS = 15000L

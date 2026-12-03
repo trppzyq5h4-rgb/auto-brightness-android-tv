@@ -40,6 +40,7 @@
     <string name="interval_min">%d dk</string>
     <string name="interval_min_sec">%1$d dk %2$d sn</string>
 
+    <string name="btn_usb_permission">Kamera erişimi iste</string>
     <string name="notif_title">Otomatik parlaklık etkin</string>
     <string name="notif_channel">Otomatik parlaklık</string>
 </resources>

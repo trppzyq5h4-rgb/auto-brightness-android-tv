@@ -47,6 +47,7 @@
             android:name=".UsbPermissionActivity"
             android:excludeFromRecents="true"
             android:exported="false"
+            android:launchMode="singleTask"
             android:noHistory="true"
             android:theme="@style/Theme.Transparent" />
 
