@@ -17,8 +17,10 @@ import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import com.user.autobrightness.service.AmbientService
 import com.user.autobrightness.settings.SettingsRepository
 
@@ -66,7 +68,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            text = "Авто-яркость"
+            text = getString(R.string.title)
             textSize = 26f
             gravity = Gravity.CENTER
         }
@@ -81,7 +83,7 @@ class MainActivity : AppCompatActivity() {
 
         // Кнопки — сверху, ползунки ниже.
         val start = Button(this).apply {
-            text = "Запустить"
+            text = getString(R.string.btn_start)
             setOnClickListener {
                 ContextCompat.startForegroundService(
                     this@MainActivity,
@@ -92,7 +94,7 @@ class MainActivity : AppCompatActivity() {
         root.addView(start)
 
         val stop = Button(this).apply {
-            text = "Остановить"
+            text = getString(R.string.btn_stop)
             setOnClickListener {
                 stopService(Intent(this@MainActivity, AmbientService::class.java))
             }
@@ -100,16 +102,20 @@ class MainActivity : AppCompatActivity() {
         root.addView(stop)
 
         val autostartButton = Button(this).apply {
-            text = if (settings.autostartEnabled) "Автозапуск: включён" else "Автозапуск: выключен"
+            text = getString(
+                if (settings.autostartEnabled) R.string.btn_autostart_on else R.string.btn_autostart_off
+            )
             setOnClickListener {
                 settings.autostartEnabled = !settings.autostartEnabled
-                text = if (settings.autostartEnabled) "Автозапуск: включён" else "Автозапуск: выключен"
+                text = getString(
+                    if (settings.autostartEnabled) R.string.btn_autostart_on else R.string.btn_autostart_off
+                )
             }
         }
         root.addView(autostartButton)
 
         val reset = Button(this).apply {
-            text = "Сбросить настройки"
+            text = getString(R.string.btn_reset)
             setOnClickListener {
                 settings.resetToDefaults()
                 recreate()
@@ -118,70 +124,55 @@ class MainActivity : AppCompatActivity() {
         root.addView(reset)
 
         addSlider(
-            root, "Минимальная яркость, %", 0, 40, settings.minBrightness,
-            "Нижний предел подсветки. Больше — экран не опустится ниже этого уровня даже в полной темноте. " +
-                "Меньше — сможет уходить почти в ноль, но ночью может стать слишком тускло."
+            root, getString(R.string.lbl_min), 0, 40, settings.minBrightness,
+            getString(R.string.hint_min)
         ) { settings.minBrightness = it }
 
         addSlider(
-            root, "Максимальная яркость, %", 40, 100, settings.maxBrightness,
-            "Верхний предел подсветки. Больше — на ярком свету экран будет ярче. " +
-                "Меньше — не будет слепить и меньше греется."
+            root, getString(R.string.lbl_max), 40, 100, settings.maxBrightness,
+            getString(R.string.hint_max)
         ) { settings.maxBrightness = it }
 
         addSlider(
-            root, "Тёмный кадр (порог), %", 0, 60, settings.darkAtPercent,
-            "Яркость картинки с камеры, при которой подсветка уходит в минимум. " +
-                "Больше — раньше считает комнату тёмной. Меньше — дольше держит яркость в полумраке."
+            root, getString(R.string.lbl_dark), 0, 60, settings.darkAtPercent,
+            getString(R.string.hint_dark)
         ) { settings.darkAtPercent = it }
 
         addSlider(
-            root, "Светлый кадр (порог), %", 10, 100, settings.brightAtPercent,
-            "Яркость картинки, при которой подсветка выходит в максимум. " +
-                "Меньше — раньше выкручивает яркость. Больше — нужно больше света, чтобы дойти до предела."
+            root, getString(R.string.lbl_bright), 10, 100, settings.brightAtPercent,
+            getString(R.string.hint_bright)
         ) { settings.brightAtPercent = it }
 
         addSlider(
-            root, "Скорость реакции, %", 5, 90, settings.speedPercent,
-            "Как быстро подсветка догоняет изменения света. Больше — резко и быстро, может подрагивать. " +
-                "Меньше — плавно и спокойно, но с запаздыванием."
+            root, getString(R.string.lbl_speed), 5, 90, settings.speedPercent,
+            getString(R.string.hint_speed)
         ) { settings.speedPercent = it }
 
         addSlider(
-            root, "Сглаживание (мёртвая зона), %", 1, 10, settings.hysteresisPercent,
-            "Насколько сильно должен измениться свет, чтобы подсветка сдвинулась. " +
-                "Больше — реже дёргается и меньше пишет в систему. Меньше — точнее, но суетливо."
+            root, getString(R.string.lbl_hyst), 1, 10, settings.hysteresisPercent,
+            getString(R.string.hint_hyst)
         ) { settings.hysteresisPercent = it }
 
         // Включение камеры: 0 — непрерывно, дальше по возрастанию.
         val intervalSeconds = intArrayOf(0, 5, 10, 15, 20, 30, 45, 60, 120, 180, 300, 600, 900, 1800)
-        fun fmtInterval(sec: Int): String = when {
-            sec == 0 -> "непрерывно"
-            sec < 60 -> "$sec с"
-            sec % 60 == 0 -> "${sec / 60} мин"
-            else -> "${sec / 60} мин ${sec % 60} с"
-        }
         val currentIdx = intervalSeconds.indexOfFirst { it * 1000 == settings.sampleIntervalMs }
             .takeIf { it >= 0 } ?: 2
+        val intervalLabel = getString(R.string.lbl_interval)
         val intervalCaption = TextView(this).apply {
-            text = "Включение камеры: ${fmtInterval(intervalSeconds[currentIdx])}"
+            text = getString(R.string.caption_template, intervalLabel, intervalSeconds[currentIdx])
             textSize = 18f
             setPadding(0, 16, 0, 4)
         }
+        intervalCaption.text = "$intervalLabel: ${formatInterval(intervalSeconds[currentIdx])}"
         val intervalBar = SeekBar(this).apply {
             max = intervalSeconds.size - 1
             progress = currentIdx
         }
-        val restartIntervalHint = bindHint(
-            intervalBar, "Включение камеры",
-            "Как часто камера просыпается, чтобы замерить свет. Слева — непрерывно: реакция мгновенная, " +
-                "но расход выше и светодиод камеры горит постоянно. Правее — реже включения: экономия, " +
-                "зато яркость подстроится с задержкой."
-        )
+        val restartIntervalHint = bindHint(intervalBar, intervalLabel, getString(R.string.hint_interval))
         intervalBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 val sec = intervalSeconds[progress]
-                intervalCaption.text = "Включение камеры: ${fmtInterval(sec)}"
+                intervalCaption.text = "$intervalLabel: ${formatInterval(sec)}"
                 if (fromUser) settings.sampleIntervalMs = sec * 1000
                 restartIntervalHint()
             }
@@ -193,7 +184,57 @@ class MainActivity : AppCompatActivity() {
         root.addView(intervalCaption)
         root.addView(intervalBar)
 
+        val languageButton = Button(this).apply {
+            text = getString(R.string.btn_language, currentLanguageName())
+            setOnClickListener { showLanguageDialog() }
+        }
+        root.addView(languageButton)
+
         return ScrollView(this).apply { addView(root) }
+    }
+
+    /** «непрерывно», «10 с», «5 мин», «1 мин 30 с» — по текущей локали. */
+    private fun formatInterval(sec: Int): String = when {
+        sec == 0 -> getString(R.string.interval_continuous)
+        sec < 60 -> getString(R.string.interval_sec, sec)
+        sec % 60 == 0 -> getString(R.string.interval_min, sec / 60)
+        else -> getString(R.string.interval_min_sec, sec / 60, sec % 60)
+    }
+
+    private fun currentLanguageName(): String {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        val tag = if (locales.isEmpty) "" else
+            locales.toLanguageTags().substringBefore(',').substringBefore('-')
+        return when (tag) {
+            "ru" -> getString(R.string.lang_ru)
+            "en" -> getString(R.string.lang_en)
+            "uk" -> getString(R.string.lang_uk)
+            "tr" -> getString(R.string.lang_tr)
+            else -> getString(R.string.lang_system)
+        }
+    }
+
+    private fun showLanguageDialog() {
+        val tags = arrayOf("", "ru", "en", "uk", "tr")
+        val names = arrayOf(
+            getString(R.string.lang_system),
+            getString(R.string.lang_ru),
+            getString(R.string.lang_en),
+            getString(R.string.lang_uk),
+            getString(R.string.lang_tr)
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.dialog_language)
+            .setItems(names) { _, which ->
+                val tag = tags[which]
+                val locales = if (tag.isEmpty()) {
+                    LocaleListCompat.getEmptyLocaleList()
+                } else {
+                    LocaleListCompat.forLanguageTags(tag)
+                }
+                AppCompatDelegate.setApplicationLocales(locales)
+            }
+            .show()
     }
 
     private fun updateStatus() {
@@ -203,8 +244,10 @@ class MainActivity : AppCompatActivity() {
             -1
         }
         val luma = AmbientService.lastLuma
-        val frame = if (AmbientService.isRunning) "${(luma * 100).toInt()}%" else "—"
-        statusView?.text = "Сейчас: экран ${if (current >= 0) "$current%" else "—"}, кадр $frame"
+        val dash = getString(R.string.value_dash)
+        val screen = if (current >= 0) "$current%" else dash
+        val frame = if (AmbientService.isRunning) "${(luma * 100).toInt()}%" else dash
+        statusView?.text = getString(R.string.status_template, screen, frame)
     }
 
     override fun onResume() {
@@ -227,7 +270,7 @@ class MainActivity : AppCompatActivity() {
         onChange: (Int) -> Unit
     ) {
         val caption = TextView(this).apply {
-            text = "$label: $initial"
+            text = getString(R.string.caption_template, label, initial)
             textSize = 18f
             setPadding(0, 16, 0, 4)
         }
@@ -239,7 +282,7 @@ class MainActivity : AppCompatActivity() {
         bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 val value = from + progress
-                caption.text = "$label: $value"
+                caption.text = getString(R.string.caption_template, label, value)
                 if (fromUser) onChange(value)
                 restartHint()
             }
@@ -263,7 +306,7 @@ class MainActivity : AppCompatActivity() {
                 hintDialog = AlertDialog.Builder(this)
                     .setTitle(title)
                     .setMessage(hint)
-                    .setPositiveButton("Понятно") { d, _ -> d.dismiss() }
+                    .setPositiveButton(R.string.ok) { d, _ -> d.dismiss() }
                     .create()
                 hintDialog?.show()
             }
@@ -282,4 +325,3 @@ class MainActivity : AppCompatActivity() {
         return { restart() }
     }
 }
-

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">Automatically confirms access to the USB camera</string>
+
+    <string name="title">Auto brightness</string>
+    <string name="status_template">Now: screen %1$s, frame %2$s</string>
+    <string name="value_dash">—</string>
+
+    <string name="btn_start">Start</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_autostart_on">Autostart: on</string>
+    <string name="btn_autostart_off">Autostart: off</string>
+    <string name="btn_reset">Reset settings</string>
+    <string name="btn_language">Language: %1$s</string>
+
+    <string name="dialog_language">App language</string>
+    <string name="lang_system">System default</string>
+    <string name="ok">Got it</string>
+
+    <string name="caption_template">%1$s: %2$d</string>
+
+    <string name="lbl_min">Minimum brightness, %</string>
+    <string name="lbl_max">Maximum brightness, %</string>
+    <string name="lbl_dark">Dark frame (threshold), %</string>
+    <string name="lbl_bright">Bright frame (threshold), %</string>
+    <string name="lbl_speed">Reaction speed, %</string>
+    <string name="lbl_hyst">Smoothing (dead zone), %</string>
+    <string name="lbl_interval">Camera wake-up</string>
+
+    <string name="hint_min">Lower limit of the backlight. Higher — the screen never goes darker than this, even in complete darkness. Lower — it can go almost to zero, but may be too dim at night.</string>
+    <string name="hint_max">Upper limit of the backlight. Higher — brighter screen in bright light. Lower — no glare and less heat.</string>
+    <string name="hint_dark">Frame brightness at which the backlight drops to minimum. Higher — the room counts as dark sooner. Lower — keeps brightness longer in twilight.</string>
+    <string name="hint_bright">Frame brightness at which the backlight reaches maximum. Lower — reaches full brightness sooner. Higher — needs more light to hit the limit.</string>
+    <string name="hint_speed">How fast the backlight follows light changes. Higher — sharp and fast, may flicker. Lower — smooth and calm, but with a delay.</string>
+    <string name="hint_hyst">How much the light must change before the backlight moves. Higher — fewer jumps and fewer system writes. Lower — more precise, but jittery.</string>
+    <string name="hint_interval">How often the camera wakes up to measure light. Left — continuous: instant reaction, but higher power use and the camera LED stays on. Further right — rarer wake-ups: less power, but brightness adjusts with a delay.</string>
+
+    <string name="interval_continuous">continuous</string>
+    <string name="interval_sec">%d s</string>
+    <string name="interval_min">%d min</string>
+    <string name="interval_min_sec">%1$d min %2$d s</string>
+
+    <string name="notif_title">Auto brightness is active</string>
+    <string name="notif_channel">Auto brightness</string>
+</resources>

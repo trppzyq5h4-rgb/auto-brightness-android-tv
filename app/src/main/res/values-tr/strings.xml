@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">USB kamerasına erişimi otomatik olarak onaylar</string>
+
+    <string name="title">Otomatik parlaklık</string>
+    <string name="status_template">Şu an: ekran %1$s, kare %2$s</string>
+    <string name="value_dash">—</string>
+
+    <string name="btn_start">Başlat</string>
+    <string name="btn_stop">Durdur</string>
+    <string name="btn_autostart_on">Otomatik başlatma: açık</string>
+    <string name="btn_autostart_off">Otomatik başlatma: kapalı</string>
+    <string name="btn_reset">Ayarları sıfırla</string>
+    <string name="btn_language">Dil: %1$s</string>
+
+    <string name="dialog_language">Uygulama dili</string>
+    <string name="lang_system">Sistem varsayılanı</string>
+    <string name="ok">Anladım</string>
+
+    <string name="caption_template">%1$s: %2$d</string>
+
+    <string name="lbl_min">Minimum parlaklık, %</string>
+    <string name="lbl_max">Maksimum parlaklık, %</string>
+    <string name="lbl_dark">Koyu kare (eşik), %</string>
+    <string name="lbl_bright">Açık kare (eşik), %</string>
+    <string name="lbl_speed">Tepki hızı, %</string>
+    <string name="lbl_hyst">Yumuşatma (ölü bölge), %</string>
+    <string name="lbl_interval">Kameranın uyanma sıklığı</string>
+
+    <string name="hint_min">Arka ışığın alt sınırı. Daha yüksek — ekran tam karanlıkta bile bu seviyenin altına inmez. Daha düşük — neredeyse sıfıra inebilir, ama gece çok soluk olabilir.</string>
+    <string name="hint_max">Arka ışığın üst sınırı. Daha yüksek — aydınlık ortamda ekran daha parlak. Daha düşük — göz kamaştırmaz ve daha az ısınır.</string>
+    <string name="hint_dark">Arka ışığın minimuma indiği kare parlaklığı. Daha yüksek — odayı daha erken karanlık sayar. Daha düşük — alacakaranlıkta parlaklığı daha uzun tutar.</string>
+    <string name="hint_bright">Arka ışığın maksimuma çıktığı kare parlaklığı. Daha düşük — parlaklığı daha erken sonuna kadar açar. Daha yüksek — sınıra ulaşmak için daha çok ışık gerekir.</string>
+    <string name="hint_speed">Arka ışığın ışık değişimini ne kadar hızlı yakaladığı. Daha yüksek — keskin ve hızlı, titreyebilir. Daha düşük — yumuşak ve sakin, ama gecikmeli.</string>
+    <string name="hint_hyst">Arka ışığın hareket etmesi için ışığın ne kadar değişmesi gerektiği. Daha yüksek — daha az zıplama ve daha az sistem yazımı. Daha düşük — daha hassas ama oynak.</string>
+    <string name="hint_interval">Kameranın ışığı ölçmek için ne sıklıkla uyandığı. Solda — sürekli: anında tepki, ama tüketim yüksek ve kamera LED\'i sürekli yanar. Sağa doğru — daha seyrek uyanma: tasarruf, ama parlaklık gecikmeyle ayarlanır.</string>
+
+    <string name="interval_continuous">sürekli</string>
+    <string name="interval_sec">%d sn</string>
+    <string name="interval_min">%d dk</string>
+    <string name="interval_min_sec">%1$d dk %2$d sn</string>
+
+    <string name="notif_title">Otomatik parlaklık etkin</string>
+    <string name="notif_channel">Otomatik parlaklık</string>
+</resources>

@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
+import com.user.autobrightness.R
 import com.user.autobrightness.analysis.LuxEstimator
 import com.user.autobrightness.brightness.GlobalBacklight
 import com.user.autobrightness.UsbPermissionActivity
@@ -144,10 +145,13 @@ class AmbientService : LifecycleService() {
     private fun buildNotification(): Notification {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL_ID) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Auto Brightness", NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_ID, getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW)
+            )
         }
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL_ID) else Notification.Builder(this)
-        return builder.setContentTitle("Авто-яркость активна").setSmallIcon(android.R.drawable.ic_menu_camera).setOngoing(true).build()
+        return builder.setContentTitle(getString(R.string.notif_title))
+            .setSmallIcon(android.R.drawable.ic_menu_camera).setOngoing(true).build()
     }
 
     companion object {

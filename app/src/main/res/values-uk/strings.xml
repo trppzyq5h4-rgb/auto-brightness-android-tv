@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">Автоматично підтверджує доступ до USB-камери</string>
+
+    <string name="title">Авто-яскравість</string>
+    <string name="status_template">Зараз: екран %1$s, кадр %2$s</string>
+    <string name="value_dash">—</string>
+
+    <string name="btn_start">Запустити</string>
+    <string name="btn_stop">Зупинити</string>
+    <string name="btn_autostart_on">Автозапуск: увімкнено</string>
+    <string name="btn_autostart_off">Автозапуск: вимкнено</string>
+    <string name="btn_reset">Скинути налаштування</string>
+    <string name="btn_language">Мова: %1$s</string>
+
+    <string name="dialog_language">Мова застосунку</string>
+    <string name="lang_system">Як у системі</string>
+    <string name="ok">Зрозуміло</string>
+
+    <string name="caption_template">%1$s: %2$d</string>
+
+    <string name="lbl_min">Мінімальна яскравість, %</string>
+    <string name="lbl_max">Максимальна яскравість, %</string>
+    <string name="lbl_dark">Темний кадр (поріг), %</string>
+    <string name="lbl_bright">Світлий кадр (поріг), %</string>
+    <string name="lbl_speed">Швидкість реакції, %</string>
+    <string name="lbl_hyst">Згладжування (мертва зона), %</string>
+    <string name="lbl_interval">Увімкнення камери</string>
+
+    <string name="hint_min">Нижня межа підсвічування. Більше — екран не опуститься нижче цього рівня навіть у повній темряві. Менше — зможе йти майже в нуль, але вночі може стати надто тьмяно.</string>
+    <string name="hint_max">Верхня межа підсвічування. Більше — на яскравому світлі екран буде яскравішим. Менше — не буде сліпити й менше гріється.</string>
+    <string name="hint_dark">Яскравість картинки з камери, за якої підсвічування йде в мінімум. Більше — раніше вважає кімнату темною. Менше — довше тримає яскравість у сутінках.</string>
+    <string name="hint_bright">Яскравість картинки, за якої підсвічування виходить на максимум. Менше — раніше викручує яскравість. Більше — потрібно більше світла, щоб дійти до межі.</string>
+    <string name="hint_speed">Як швидко підсвічування доганяє зміни світла. Більше — різко й швидко, може тремтіти. Менше — плавно й спокійно, але із запізненням.</string>
+    <string name="hint_hyst">Наскільки має змінитися світло, щоб підсвічування зрушило. Більше — рідше смикається й менше пише в систему. Менше — точніше, але метушливо.</string>
+    <string name="hint_interval">Як часто камера прокидається, щоб заміряти світло. Ліворуч — безперервно: реакція миттєва, але витрати вищі й світлодіод камери горить постійно. Правіше — рідші вмикання: економія, зате яскравість підлаштується із затримкою.</string>
+
+    <string name="interval_continuous">безперервно</string>
+    <string name="interval_sec">%d с</string>
+    <string name="interval_min">%d хв</string>
+    <string name="interval_min_sec">%1$d хв %2$d с</string>
+
+    <string name="notif_title">Авто-яскравість активна</string>
+    <string name="notif_channel">Авто-яскравість</string>
+</resources>

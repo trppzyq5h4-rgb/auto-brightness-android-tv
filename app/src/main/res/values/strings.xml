@@ -1,4 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AutoBrightness</string>
     <string name="accessibility_desc">Автоматически подтверждает доступ к USB-камере</string>
+
+    <string name="title">Авто-яркость</string>
+    <string name="status_template">Сейчас: экран %1$s, кадр %2$s</string>
+    <string name="value_dash">—</string>
+
+    <string name="btn_start">Запустить</string>
+    <string name="btn_stop">Остановить</string>
+    <string name="btn_autostart_on">Автозапуск: включён</string>
+    <string name="btn_autostart_off">Автозапуск: выключен</string>
+    <string name="btn_reset">Сбросить настройки</string>
+    <string name="btn_language">Язык: %1$s</string>
+
+    <string name="dialog_language">Язык приложения</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+    <string name="lang_uk">Українська</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="ok">Понятно</string>
+
+    <string name="caption_template">%1$s: %2$d</string>
+
+    <string name="lbl_min">Минимальная яркость, %</string>
+    <string name="lbl_max">Максимальная яркость, %</string>
+    <string name="lbl_dark">Тёмный кадр (порог), %</string>
+    <string name="lbl_bright">Светлый кадр (порог), %</string>
+    <string name="lbl_speed">Скорость реакции, %</string>
+    <string name="lbl_hyst">Сглаживание (мёртвая зона), %</string>
+    <string name="lbl_interval">Включение камеры</string>
+
+    <string name="hint_min">Нижний предел подсветки. Больше — экран не опустится ниже этого уровня даже в полной темноте. Меньше — сможет уходить почти в ноль, но ночью может стать слишком тускло.</string>
+    <string name="hint_max">Верхний предел подсветки. Больше — на ярком свету экран будет ярче. Меньше — не будет слепить и меньше греется.</string>
+    <string name="hint_dark">Яркость картинки с камеры, при которой подсветка уходит в минимум. Больше — раньше считает комнату тёмной. Меньше — дольше держит яркость в полумраке.</string>
+    <string name="hint_bright">Яркость картинки, при которой подсветка выходит в максимум. Меньше — раньше выкручивает яркость. Больше — нужно больше света, чтобы дойти до предела.</string>
+    <string name="hint_speed">Как быстро подсветка догоняет изменения света. Больше — резко и быстро, может подрагивать. Меньше — плавно и спокойно, но с запаздыванием.</string>
+    <string name="hint_hyst">Насколько сильно должен измениться свет, чтобы подсветка сдвинулась. Больше — реже дёргается и меньше пишет в систему. Меньше — точнее, но суетливо.</string>
+    <string name="hint_interval">Как часто камера просыпается, чтобы замерить свет. Слева — непрерывно: реакция мгновенная, но расход выше и светодиод камеры горит постоянно. Правее — реже включения: экономия, зато яркость подстроится с задержкой.</string>
+
+    <string name="interval_continuous">непрерывно</string>
+    <string name="interval_sec">%d с</string>
+    <string name="interval_min">%d мин</string>
+    <string name="interval_min_sec">%1$d мин %2$d с</string>
+
+    <string name="notif_title">Авто-яркость активна</string>
+    <string name="notif_channel">Авто-яркость</string>
 </resources>
