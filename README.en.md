@@ -6,7 +6,7 @@ Auto brightness for Android TV panels **without a light sensor**: a regular USB 
 
 The screen stops blinding you at night and stops running at full brightness during the day — it follows the light in the room.
 
-![Main screen](docs/screen-main.png)
+![Main screen](docs/screen-main-en.png)
 
 ## Why
 
@@ -45,7 +45,7 @@ The camera **does not take pictures**: no image is assembled, decoded or stored.
 1. Download `auto-brightness-tv-*.apk` from the [releases page](../../releases).
 2. Install and grant permissions (without them the backlight cannot be written):
    ```bash
-   adb install -r auto-brightness-tv-1.1.apk
+   adb install -r auto-brightness-tv-1.2.apk
    adb shell pm grant com.user.autobrightness android.permission.WRITE_SECURE_SETTINGS
    adb shell appops set com.user.autobrightness android:write_settings allow
    adb shell pm grant com.user.autobrightness android.permission.CAMERA
@@ -56,15 +56,15 @@ With `Autostart: on` the service starts by itself when the TV boots.
 
 ### Verifying the file
 
-The APK is signed with a debug key and the checksum is published in the release. SHA-256 of `auto-brightness-tv-1.1.apk`:
+The APK is signed with a debug key and the checksum is published in the release. SHA-256 of `auto-brightness-tv-1.2.apk`:
 
 ```
-ea359319329a119d429947a6cfddcc9881f32cdf9f73663dbdf52aa2c6ac3123
+c8ae9b081edad2586571999965ef54e7832c2b84d325c6aa4c16970d1d06f4e0
 ```
 
 ```bash
-shasum -a 256 auto-brightness-tv-1.1.apk        # macOS / Linux
-certutil -hashfile auto-brightness-tv-1.1.apk SHA256   # Windows
+shasum -a 256 auto-brightness-tv-1.2.apk        # macOS / Linux
+certutil -hashfile auto-brightness-tv-1.2.apk SHA256   # Windows
 ```
 
 The hash is also shipped as `SHA256SUMS.txt` next to the APK. A build from source will have a different hash (non-reproducible build: own signing key and JDK version) — the checksum applies to the release file only.
@@ -77,7 +77,7 @@ The app is translated into Russian, English, Ukrainian and Turkish. Language is 
 
 A hint appears by itself after 3 seconds if you leave the focus on a setting.
 
-![Hint](docs/screen-hint.png)
+![Hint](docs/screen-hint-en.png)
 
 | Setting | What it does |
 |---|---|
@@ -89,7 +89,8 @@ A hint appears by itself after 3 seconds if you leave the focus on a setting.
 | **Smoothing (dead zone), %** | How much the light must change to move the backlight. Higher — fewer jumps and system writes |
 | **Camera wake-up** | How often the camera wakes up: `continuous`, 5–45 s, 1–30 min |
 
-![Settings](docs/screen-camera.png)
+![Settings](docs/screen-bottom-en.png)
+Below the sliders there is a **Grant camera access** button: it shows the system USB permission dialog manually, in case you accidentally pressed "deny" or the system forgot the grant after a reboot.
 
 ## Resource usage
 

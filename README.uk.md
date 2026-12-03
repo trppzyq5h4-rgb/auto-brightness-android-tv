@@ -6,7 +6,7 @@
 
 Екран перестає сліпити вночі й більше не працює на максимумі вдень — він підлаштовується під освітлення в кімнаті.
 
-![Головний екран](docs/screen-main.png)
+![Головний екран](docs/screen-main-uk.png)
 
 ## Навіщо це потрібно
 
@@ -45,7 +45,7 @@ Settings.Global "picture_backlight" (0…100)
 1. Завантажте `auto-brightness-tv-*.apk` зі [сторінки релізів](../../releases).
 2. Встановіть і видайте права (без них запис у підсвічування не пройде):
    ```bash
-   adb install -r auto-brightness-tv-1.1.apk
+   adb install -r auto-brightness-tv-1.2.apk
    adb shell pm grant com.user.autobrightness android.permission.WRITE_SECURE_SETTINGS
    adb shell appops set com.user.autobrightness android:write_settings allow
    adb shell pm grant com.user.autobrightness android.permission.CAMERA
@@ -56,15 +56,15 @@ Settings.Global "picture_backlight" (0…100)
 
 ### Перевірка файлу
 
-APK підписаний налагоджувальним ключем, контрольна сума публікується в релізі. SHA-256 для `auto-brightness-tv-1.1.apk`:
+APK підписаний налагоджувальним ключем, контрольна сума публікується в релізі. SHA-256 для `auto-brightness-tv-1.2.apk`:
 
 ```
-ea359319329a119d429947a6cfddcc9881f32cdf9f73663dbdf52aa2c6ac3123
+c8ae9b081edad2586571999965ef54e7832c2b84d325c6aa4c16970d1d06f4e0
 ```
 
 ```bash
-shasum -a 256 auto-brightness-tv-1.1.apk        # macOS / Linux
-certutil -hashfile auto-brightness-tv-1.1.apk SHA256   # Windows
+shasum -a 256 auto-brightness-tv-1.2.apk        # macOS / Linux
+certutil -hashfile auto-brightness-tv-1.2.apk SHA256   # Windows
 ```
 
 Хеш також лежить поруч з APK у файлі `SHA256SUMS.txt`. Збирання з вихідників дасть інший хеш (збирання не відтворюване: свій ключ підпису й версія JDK) — сума актуальна лише для файлу з релізу.
@@ -77,7 +77,7 @@ certutil -hashfile auto-brightness-tv-1.1.apk SHA256   # Windows
 
 Підказка з'являється сама через 3 секунди, якщо залишити фокус на налаштуванні.
 
-![Підказка](docs/screen-hint.png)
+![Підказка](docs/screen-hint-uk.png)
 
 | Налаштування | Що робить |
 |---|---|
@@ -89,7 +89,8 @@ certutil -hashfile auto-brightness-tv-1.1.apk SHA256   # Windows
 | **Згладжування (мертва зона), %** | Наскільки має змінитися світло, щоб підсвічування зрушило. Більше — менше смикань і менше записів у систему |
 | **Увімкнення камери** | Як часто камера прокидається: `безперервно`, 5–45 с, 1–30 хв |
 
-![Налаштування](docs/screen-camera.png)
+![Налаштування](docs/screen-bottom-uk.png)
+Під повзунками — кнопка **«Запросити доступ до камери»**: вона вручну показує системне вікно дозволу USB, якщо ви випадково натиснули «ні» або система забула дозвіл після ввімкнення телевізора.
 
 ## Витрати ресурсів
 

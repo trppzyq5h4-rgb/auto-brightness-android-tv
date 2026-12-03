@@ -6,7 +6,7 @@
 
 Ekran geceleri göz kamaştırmayı bırakır, gündüz ise sürekli tam parlaklıkta çalışmaz — odadaki ışığa uyum sağlar.
 
-![Ana ekran](docs/screen-main.png)
+![Ana ekran](docs/screen-main-tr.png)
 
 ## Neden gerekli
 
@@ -45,7 +45,7 @@ Kamera **fotoğraf çekmez**: görüntü oluşturulmaz, çözülmez ve hiçbir y
 1. [Sürümler sayfasından](../../releases) `auto-brightness-tv-*.apk` dosyasını indirin.
 2. Kurun ve izinleri verin (bunlar olmadan arka ışık yazılamaz):
    ```bash
-   adb install -r auto-brightness-tv-1.1.apk
+   adb install -r auto-brightness-tv-1.2.apk
    adb shell pm grant com.user.autobrightness android.permission.WRITE_SECURE_SETTINGS
    adb shell appops set com.user.autobrightness android:write_settings allow
    adb shell pm grant com.user.autobrightness android.permission.CAMERA
@@ -56,15 +56,15 @@ Kamera **fotoğraf çekmez**: görüntü oluşturulmaz, çözülmez ve hiçbir y
 
 ### Dosyayı doğrulama
 
-APK hata ayıklama anahtarıyla imzalanmıştır, sağlama toplamı sürümde yayınlanır. `auto-brightness-tv-1.1.apk` için SHA-256:
+APK hata ayıklama anahtarıyla imzalanmıştır, sağlama toplamı sürümde yayınlanır. `auto-brightness-tv-1.2.apk` için SHA-256:
 
 ```
-ea359319329a119d429947a6cfddcc9881f32cdf9f73663dbdf52aa2c6ac3123
+c8ae9b081edad2586571999965ef54e7832c2b84d325c6aa4c16970d1d06f4e0
 ```
 
 ```bash
-shasum -a 256 auto-brightness-tv-1.1.apk        # macOS / Linux
-certutil -hashfile auto-brightness-tv-1.1.apk SHA256   # Windows
+shasum -a 256 auto-brightness-tv-1.2.apk        # macOS / Linux
+certutil -hashfile auto-brightness-tv-1.2.apk SHA256   # Windows
 ```
 
 Özet ayrıca APK'nın yanında `SHA256SUMS.txt` dosyasında bulunur. Kaynaktan derleme farklı bir özet verir (tekrarlanabilir derleme değil: kendi imza anahtarı ve JDK sürümü) — özet yalnızca sürümdeki dosya için geçerlidir.
@@ -77,7 +77,7 @@ Uygulama Rusça, İngilizce, Ukraynaca ve Türkçe'ye çevrildi. Dil, ekranın a
 
 Bir ayar üzerinde 3 saniye beklerseniz ipucu kendiliğinden görünür.
 
-![İpucu](docs/screen-hint.png)
+![İpucu](docs/screen-hint-tr.png)
 
 | Ayar | Ne yapar |
 |---|---|
@@ -89,7 +89,8 @@ Bir ayar üzerinde 3 saniye beklerseniz ipucu kendiliğinden görünür.
 | **Yumuşatma (ölü bölge), %** | Arka ışığın hareket etmesi için ışığın ne kadar değişmesi gerektiği. Daha yüksek — daha az zıplama |
 | **Kameranın uyanma sıklığı** | Kamera ne sıklıkla uyanır: `sürekli`, 5–45 sn, 1–30 dk |
 
-![Ayarlar](docs/screen-camera.png)
+![Ayarlar](docs/screen-bottom-tr.png)
+Kaydırıcıların altında **Kamera erişimi iste** düğmesi var: yanlışlıkla "izin verme"ye bastıysanız veya sistem televizyon açıldıktan sonra izni unuttuysa, USB izin penceresini elle açar.
 
 ## Kaynak tüketimi
 
