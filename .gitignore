@@ -1,0 +1,22 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Локальная конфигурация
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Внутренний журнал агента — не публикуем
+.hermes.md
+
+# Подписные ключи и секреты
+*.jks
+*.keystore
+!debug.keystore

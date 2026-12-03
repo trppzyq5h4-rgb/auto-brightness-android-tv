@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AutoBrightness</string>
+    <string name="accessibility_desc">Автоматически подтверждает доступ к USB-камере</string>
+</resources>
